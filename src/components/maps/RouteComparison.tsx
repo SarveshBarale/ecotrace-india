@@ -10,6 +10,28 @@ import emissionFactors from "@/data/emissionFactors.json";
 import type { RouteComparisonResult } from "@/types";
 
 // ============================================================
+// Shared Google Maps Loader (singleton)
+// ============================================================
+// @googlemaps/js-api-loader injects a single <script> tag keyed by `id`.
+// Once loaded, calling `new Loader()` again with different options
+// (e.g. a different `libraries` array) throws at runtime. To avoid this,
+// every part of this file shares ONE Loader instance with a superset of
+// the libraries needed by any caller (places + routes covers both the
+// map/directions rendering and the distance matrix lookup).
+let sharedLoader: Loader | null = null;
+
+function getSharedMapsLoader(apiKey: string): Loader {
+  if (!sharedLoader) {
+    sharedLoader = new Loader({
+      apiKey,
+      version: "weekly",
+      libraries: ["places", "routes"],
+    });
+  }
+  return sharedLoader;
+}
+
+// ============================================================
 // Helpers
 // ============================================================
 
@@ -57,11 +79,7 @@ function MapDisplay({ origin, destination, apiKey }: MapDisplayProps): React.JSX
   useEffect(() => {
     if (!mapRef.current || !origin || !destination) return;
 
-    const loader = new Loader({
-      apiKey,
-      version: "weekly",
-      libraries: ["places", "routes"],
-    });
+    const loader = getSharedMapsLoader(apiKey);
 
     loader.load().then(async (google) => {
       if (!mapRef.current) return;
@@ -91,7 +109,7 @@ function MapDisplay({ origin, destination, apiKey }: MapDisplayProps): React.JSX
         },
       });
 
-     try {
+      try {
         const result = await new Promise<google.maps.DirectionsResult>(
           (resolve, reject) => {
             directionsService.route(
@@ -282,13 +300,9 @@ export default function RouteComparison(): React.JSX.Element {
 
       try {
         // Use Google Maps Distance Matrix to get real distance
-        const loader = new Loader({
-          apiKey,
-          version: "weekly",
-          libraries: ["places"],
-        });
+        const loader = getSharedMapsLoader(apiKey);
 
-      const google = await loader.load();
+        const google = await loader.load();
         const service = new google.maps.DistanceMatrixService();
 
         const matrixResult = await new Promise<google.maps.DistanceMatrixResponse>(
