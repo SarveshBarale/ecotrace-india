@@ -1,0 +1,124 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ============================================================
+    // Helper Functions
+    // ============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isValidString(field, maxLen) {
+      return field is string && field.size() > 0 && field.size() <= maxLen;
+    }
+
+    function isValidNumber(field, minVal, maxVal) {
+      return field is number && field >= minVal && field <= maxVal;
+    }
+
+    function isValidUserProfile() {
+      let data = request.resource.data;
+      return isValidString(data.displayName, 100) || data.displayName == null
+        && (isValidString(data.email, 200) || data.email == null)
+        && isValidNumber(data.householdSize, 1, 20)
+        && data.onboardingCompleted is bool;
+    }
+
+    function isValidFootprintEntry() {
+      let data = request.resource.data;
+      return data.userId == request.auth.uid
+        && data.result.annualKgCO2e is number
+        && data.result.annualKgCO2e >= 0
+        && data.result.annualKgCO2e <= 100000
+        && data.input.householdSize is number
+        && data.input.householdSize >= 1
+        && data.input.householdSize <= 20;
+    }
+
+    function isValidOffsetEntry() {
+      let data = request.resource.data;
+      return data.userId == request.auth.uid
+        && data.kgCO2eOffset is number
+        && data.kgCO2eOffset >= 0
+        && data.kgCO2eOffset <= 100000
+        && data.units is number
+        && data.units >= 0
+        && isValidString(data.offsetType, 100)
+        && (data.notes is string && data.notes.size() <= 500);
+    }
+
+    // ============================================================
+    // Users Collection
+    // ============================================================
+
+    match /users/{userId} {
+      // Users can read their own profile
+      allow read: if isOwner(userId);
+
+      // Users can create their own profile on first sign-in
+      allow create: if isOwner(userId) && isValidUserProfile();
+
+      // Users can only update their own profile with valid data
+      allow update: if isOwner(userId) && isValidUserProfile();
+
+      // No deletion of user profiles allowed
+      allow delete: if false;
+    }
+
+    // ============================================================
+    // Footprints Collection
+    // ============================================================
+
+    match /footprints/{footprintId} {
+      // Users can only read their own footprint entries
+      allow read: if isAuthenticated()
+        && resource.data.userId == request.auth.uid;
+
+      // Users can create footprint entries for themselves only
+      allow create: if isAuthenticated()
+        && isValidFootprintEntry();
+
+      // Footprints are immutable once saved (no updates)
+      allow update: if false;
+
+      // Users can delete their own footprint records
+      allow delete: if isAuthenticated()
+        && resource.data.userId == request.auth.uid;
+    }
+
+    // ============================================================
+    // Offsets Collection
+    // ============================================================
+
+    match /offsets/{offsetId} {
+      // Users can read their own offset entries
+      allow read: if isAuthenticated()
+        && resource.data.userId == request.auth.uid;
+
+      // Users can create offset entries for themselves
+      allow create: if isAuthenticated()
+        && isValidOffsetEntry();
+
+      // Offsets are immutable
+      allow update: if false;
+
+      // Users can delete their own offset records
+      allow delete: if isAuthenticated()
+        && resource.data.userId == request.auth.uid;
+    }
+
+    // ============================================================
+    // Default: Deny all other access
+    // ============================================================
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

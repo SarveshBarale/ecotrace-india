@@ -1,0 +1,12 @@
+.git
+.gitignore
+node_modules/
+.next/
+coverage/
+*.md
+.env
+.env.local
+.vscode/
+.idea/
+.firebase/
+firebase-debug.log

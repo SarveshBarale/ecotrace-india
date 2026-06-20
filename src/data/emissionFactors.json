@@ -1,0 +1,291 @@
+{
+  "version": "2024.1",
+  "lastUpdated": "2024-01-01",
+  "sources": [
+    "Central Electricity Authority (CEA) India 2023",
+    "MoEFCC GHG Platform India",
+    "IPCC AR6 Emission Factors",
+    "BEE India Appliance Data 2023"
+  ],
+  "electricity": {
+    "unit": "kg CO2e per kWh",
+    "description": "State-wise grid emission factors based on India's regional energy mix",
+    "states": {
+      "Andhra Pradesh": 0.82,
+      "Arunachal Pradesh": 0.31,
+      "Assam": 0.64,
+      "Bihar": 0.91,
+      "Chhattisgarh": 1.04,
+      "Goa": 0.71,
+      "Gujarat": 0.79,
+      "Haryana": 0.88,
+      "Himachal Pradesh": 0.18,
+      "Jharkhand": 0.97,
+      "Karnataka": 0.63,
+      "Kerala": 0.42,
+      "Madhya Pradesh": 0.93,
+      "Maharashtra": 0.81,
+      "Manipur": 0.29,
+      "Meghalaya": 0.45,
+      "Mizoram": 0.28,
+      "Nagaland": 0.33,
+      "Odisha": 0.96,
+      "Punjab": 0.74,
+      "Rajasthan": 0.86,
+      "Sikkim": 0.19,
+      "Tamil Nadu": 0.71,
+      "Telangana": 0.89,
+      "Tripura": 0.52,
+      "Uttar Pradesh": 0.94,
+      "Uttarakhand": 0.22,
+      "West Bengal": 0.92,
+      "Delhi": 0.77,
+      "Jammu and Kashmir": 0.25,
+      "Ladakh": 0.21,
+      "Puducherry": 0.73,
+      "Chandigarh": 0.76,
+      "Andaman and Nicobar Islands": 0.61,
+      "Dadra and Nagar Haveli": 0.78,
+      "Lakshadweep": 0.55
+    },
+    "national_average": 0.82
+  },
+  "transportation": {
+    "unit": "kg CO2e per km",
+    "description": "Emission factors for common Indian transport modes",
+    "modes": {
+      "two_wheeler_petrol": {
+        "factor": 0.049,
+        "label": "2-Wheeler (Petrol/ICE)",
+        "description": "Standard petrol motorcycle or scooter"
+      },
+      "two_wheeler_ev": {
+        "factor": 0.008,
+        "label": "2-Wheeler (Electric)",
+        "description": "Electric scooter/motorcycle on Indian grid"
+      },
+      "three_wheeler_auto_cng": {
+        "factor": 0.037,
+        "label": "Auto-Rickshaw (CNG)",
+        "description": "CNG-powered auto-rickshaw"
+      },
+      "three_wheeler_auto_petrol": {
+        "factor": 0.055,
+        "label": "Auto-Rickshaw (Petrol)",
+        "description": "Petrol auto-rickshaw"
+      },
+      "three_wheeler_ev": {
+        "factor": 0.009,
+        "label": "E-Rickshaw (Electric)",
+        "description": "Electric three-wheeler"
+      },
+      "car_petrol": {
+        "factor": 0.171,
+        "label": "Car (Petrol)",
+        "description": "Average petrol passenger car in India"
+      },
+      "car_diesel": {
+        "factor": 0.158,
+        "label": "Car (Diesel)",
+        "description": "Average diesel passenger car in India"
+      },
+      "car_cng": {
+        "factor": 0.112,
+        "label": "Car (CNG)",
+        "description": "CNG passenger car"
+      },
+      "car_ev": {
+        "factor": 0.024,
+        "label": "Car (Electric/EV)",
+        "description": "Electric car on Indian grid"
+      },
+      "city_bus": {
+        "factor": 0.021,
+        "label": "City Bus (DTC/BEST/KSRTC)",
+        "description": "Urban public bus, per passenger km"
+      },
+      "metro_rail": {
+        "factor": 0.011,
+        "label": "Metro Rail",
+        "description": "Urban metro per passenger km"
+      },
+      "suburban_train": {
+        "factor": 0.008,
+        "label": "Suburban/Local Train",
+        "description": "Mumbai local, Chennai Suburban, etc."
+      },
+      "intercity_train": {
+        "factor": 0.012,
+        "label": "Intercity Train (Indian Railways)",
+        "description": "Non-AC intercity train per passenger km"
+      },
+      "intercity_train_ac": {
+        "factor": 0.019,
+        "label": "Intercity Train (AC)",
+        "description": "AC class intercity per passenger km"
+      },
+      "domestic_flight": {
+        "factor": 0.255,
+        "label": "Domestic Flight",
+        "description": "Economy class domestic flight per passenger km"
+      },
+      "cycle": {
+        "factor": 0.0,
+        "label": "Bicycle",
+        "description": "Zero emission cycling"
+      },
+      "walking": {
+        "factor": 0.0,
+        "label": "Walking",
+        "description": "Zero emission walking"
+      }
+    }
+  },
+  "household": {
+    "cooking": {
+      "unit": "kg CO2e per unit",
+      "description": "Cooking fuel emission factors for Indian households",
+      "fuels": {
+        "lpg_cylinder_14kg": {
+          "factor": 36.4,
+          "label": "LPG Cylinder (14.2 kg)",
+          "unit_label": "cylinder",
+          "description": "Standard 14.2kg LPG domestic cylinder"
+        },
+        "lpg_cylinder_5kg": {
+          "factor": 12.8,
+          "label": "LPG Cylinder (5 kg)",
+          "unit_label": "cylinder",
+          "description": "5kg LPG cylinder"
+        },
+        "png_piped_gas": {
+          "factor": 2.04,
+          "label": "Piped Natural Gas (PNG)",
+          "unit_label": "SCM (Standard Cubic Meter)",
+          "description": "Piped natural gas per standard cubic meter"
+        },
+        "kerosene": {
+          "factor": 2.54,
+          "label": "Kerosene",
+          "unit_label": "litre",
+          "description": "Kerosene per litre"
+        },
+        "firewood_biomass": {
+          "factor": 1.83,
+          "label": "Firewood / Biomass",
+          "unit_label": "kg",
+          "description": "Non-renewable biomass combustion per kg"
+        },
+        "cow_dung_cake": {
+          "factor": 0.89,
+          "label": "Cow Dung Cake",
+          "unit_label": "kg",
+          "description": "Biogenic CO2 from dung cake combustion"
+        },
+        "electric_induction": {
+          "factor": 0.0,
+          "label": "Electric Induction Cooktop",
+          "unit_label": "kWh",
+          "description": "Emission calculated via electricity emission factor",
+          "note": "Use state electricity factor × kWh consumed"
+        },
+        "biogas": {
+          "factor": 0.0,
+          "label": "Biogas (Gobar Gas)",
+          "unit_label": "cubic meter",
+          "description": "Renewable biogas — near-zero net emissions"
+        }
+      }
+    },
+    "appliances": {
+      "unit": "Watts",
+      "description": "Typical power consumption of Indian household appliances",
+      "items": {
+        "ac_1_5_ton": { "watts": 1500, "label": "AC - 1.5 Ton (3-star)" },
+        "ac_1_5_ton_5star": { "watts": 1100, "label": "AC - 1.5 Ton (5-star)" },
+        "refrigerator_250l": { "watts": 150, "label": "Refrigerator - 250L" },
+        "washing_machine": { "watts": 500, "label": "Washing Machine" },
+        "ceiling_fan": { "watts": 75, "label": "Ceiling Fan" },
+        "led_bulb": { "watts": 10, "label": "LED Bulb (10W)" },
+        "cfl_bulb": { "watts": 23, "label": "CFL Bulb (23W)" },
+        "television_32": { "watts": 60, "label": "TV - 32\" LED" },
+        "television_55": { "watts": 120, "label": "TV - 55\" LED" },
+        "laptop": { "watts": 65, "label": "Laptop" },
+        "desktop_computer": { "watts": 200, "label": "Desktop Computer" },
+        "water_heater_geyser": { "watts": 2000, "label": "Water Heater/Geyser" },
+        "microwave": { "watts": 1200, "label": "Microwave Oven" },
+        "water_pump_0_5hp": { "watts": 373, "label": "Water Pump - 0.5 HP" },
+        "iron": { "watts": 1000, "label": "Electric Iron" }
+      }
+    }
+  },
+  "diet": {
+    "unit": "kg CO2e per day",
+    "description": "Dietary emission factors calibrated for Indian eating patterns",
+    "types": {
+      "strict_jain_vegan": {
+        "factor": 1.2,
+        "label": "Strict Jain / Vegan",
+        "description": "No animal products, no root vegetables (Jain). Lowest carbon diet."
+      },
+      "lacto_vegetarian": {
+        "factor": 1.7,
+        "label": "Lacto-Vegetarian",
+        "description": "Vegetarian including dairy (most common in India)"
+      },
+      "lacto_ovo_vegetarian": {
+        "factor": 2.1,
+        "label": "Eggetarian (Lacto-Ovo)",
+        "description": "Vegetarian with eggs and dairy"
+      },
+      "non_vegetarian_occasional": {
+        "factor": 3.2,
+        "label": "Non-Vegetarian (Occasional)",
+        "description": "Meat 1–2 times per week, mostly chicken/fish"
+      },
+      "non_vegetarian_regular": {
+        "factor": 4.1,
+        "label": "Non-Vegetarian (Regular)",
+        "description": "Meat 3–5 times per week"
+      },
+      "non_vegetarian_heavy": {
+        "factor": 5.6,
+        "label": "Non-Vegetarian (Daily/Heavy)",
+        "description": "Meat daily including red meat and beef"
+      }
+    }
+  },
+  "offsets": {
+    "unit": "kg CO2e sequestered per unit per year",
+    "description": "Carbon sequestration reference values",
+    "methods": {
+      "tree_planting_tropical": {
+        "factor": 21.7,
+        "label": "Tropical Tree (India average)",
+        "description": "Annual CO2 sequestration by a mature tropical tree in Indian conditions (Western Ghats, Central India)"
+      },
+      "tree_planting_dry": {
+        "factor": 12.5,
+        "label": "Dry Zone Tree (Rajasthan/Gujarat)",
+        "description": "Annual CO2 sequestration in semi-arid Indian regions"
+      },
+      "mangrove_restoration": {
+        "factor": 35.0,
+        "label": "Mangrove (per tree)",
+        "description": "Mangroves sequester significantly more carbon than inland trees"
+      },
+      "solar_panel_1kw": {
+        "factor": 1200,
+        "label": "1 kW Rooftop Solar (annual)",
+        "description": "Annual emissions avoided by 1kW solar on Indian grid"
+      }
+    }
+  },
+  "india_averages": {
+    "annual_per_capita_co2e_tonnes": 1.9,
+    "global_average_annual_co2e_tonnes": 4.7,
+    "paris_target_2030_co2e_tonnes": 2.0,
+    "net_zero_target_co2e_tonnes": 0.5,
+    "description": "Reference benchmarks for contextual comparison"
+  }
+}
