@@ -1,13 +1,11 @@
 "use client";
 
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useState, useCallback } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
   Leaf,
   TrendingDown,
-  Globe,
-  TreePine,
   ArrowRight,
   Calendar,
   ChevronDown,

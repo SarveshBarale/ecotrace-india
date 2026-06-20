@@ -10,7 +10,6 @@ import {
   getDocs,
   updateDoc,
   serverTimestamp,
-  Timestamp,
 } from "firebase/firestore";
 import { db } from "./config";
 import type {
@@ -19,7 +18,6 @@ import type {
   FirestoreOffsetEntry,
   CarbonFootprintInput,
   CarbonFootprintResult,
-  IndianState,
 } from "@/types";
 
 // ============================================================

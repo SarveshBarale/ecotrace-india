@@ -90,7 +90,7 @@ async function getGoogleAccessToken(): Promise<string> {
 // Single reminder form
 // ============================================================
 
-interface ReminderFormData extends EcoReminderSchema {}
+type ReminderFormData = EcoReminderSchema;
 
 interface CreateReminderStatus {
   type: "success" | "error";

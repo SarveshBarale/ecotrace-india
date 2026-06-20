@@ -6,9 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import {
   MapPin,
-  Users,
   Car,
-  Zap,
   Flame,
   Utensils,
   CheckCircle2,
@@ -16,7 +14,6 @@ import {
   ArrowRight,
   Plus,
   Trash2,
-  ChevronRight,
 } from "lucide-react";
 import {
   locationStepSchema,
@@ -415,7 +412,7 @@ function TransportStep({ onNext, onBack, defaultValues }: TransportStepProps): R
 interface CookingStepProps {
   onNext: (data: CookingStepSchema) => void;
   onBack: () => void;
- defaultValues: {
+  defaultValues: {
     cooking?: CookingStepSchema["cooking"] | undefined;
   };
 }
@@ -597,7 +594,7 @@ function CookingStep({ onNext, onBack, defaultValues }: CookingStepProps): React
 interface DietStepProps {
   onNext: (data: DietStepSchema) => void;
   onBack: () => void;
- defaultValues: {
+  defaultValues: {
     diet?: DietStepSchema["diet"] | undefined;
   };
 }
@@ -701,7 +698,7 @@ function StepProgress({ currentStep, completedSteps }: StepProgressProps): React
           aria-hidden="true"
         />
 
-        {STEPS.map((step, index) => {
+        {STEPS.map((step, _index) => {
           const isCompleted = completedSteps.includes(step.id);
           const isCurrent = currentStep === step.id;
           const Icon = step.icon;
