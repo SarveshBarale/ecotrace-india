@@ -176,7 +176,9 @@ const CATEGORY_COLORS: Record<string, string> = {
 // ============================================================
 
 export default function GlossaryPage(): React.JSX.Element {
-  const categories = [...new Set(GLOSSARY_TERMS.map((t) => t.category))];
+  const categories = Array.from(
+    new Set(GLOSSARY_TERMS.map((t) => t.category))
+  );
 
   return (
     <div className="min-h-screen bg-gradient-eco py-12 px-4 sm:px-6 lg:px-8">
@@ -210,7 +212,7 @@ export default function GlossaryPage(): React.JSX.Element {
           <ul className="flex flex-wrap gap-2">
             {categories.map((cat) => (
               <li key={cat}>
-                <a
+                
                   href={`#category-${cat.toLowerCase().replace(/\s+/g, "-")}`}
                   className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-emerald-500 ${
                     CATEGORY_COLORS[cat] ?? "bg-gray-100 text-gray-700"
@@ -222,7 +224,7 @@ export default function GlossaryPage(): React.JSX.Element {
               </li>
             ))}
             <li>
-              <a
+              
                 href="#myth-buster"
                 className="px-3 py-1.5 rounded-full text-sm font-medium bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300 focus-visible:ring-2 focus-visible:ring-emerald-500"
                 aria-label="Jump to myth-buster section"

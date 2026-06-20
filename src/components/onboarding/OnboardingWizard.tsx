@@ -87,7 +87,10 @@ type StepId = (typeof STEPS)[number]["id"];
 
 interface LocationStepProps {
   onNext: (data: LocationStepSchema) => void;
-  defaultValues: Partial<LocationStepSchema>;
+  defaultValues: {
+    state?: LocationStepSchema["state"] | undefined;
+    householdSize?: LocationStepSchema["householdSize"] | undefined;
+  };
 }
 
 function LocationStep({ onNext, defaultValues }: LocationStepProps): React.JSX.Element {
@@ -100,7 +103,10 @@ function LocationStep({ onNext, defaultValues }: LocationStepProps): React.JSX.E
     formState: { errors },
   } = useForm<LocationStepSchema>({
     resolver: zodResolver(locationStepSchema),
-    defaultValues,
+    defaultValues: {
+      ...(defaultValues.state !== undefined && { state: defaultValues.state }),
+      householdSize: defaultValues.householdSize ?? 4,
+    },
   });
 
   const onSubmit: SubmitHandler<LocationStepSchema> = (data) => {
@@ -198,7 +204,9 @@ function LocationStep({ onNext, defaultValues }: LocationStepProps): React.JSX.E
 interface TransportStepProps {
   onNext: (data: TransportStepSchema) => void;
   onBack: () => void;
-  defaultValues: Partial<TransportStepSchema>;
+  defaultValues: {
+    transport?: TransportStepSchema["transport"] | undefined;
+  };
 }
 
 function TransportStep({ onNext, onBack, defaultValues }: TransportStepProps): React.JSX.Element {
@@ -407,7 +415,9 @@ function TransportStep({ onNext, onBack, defaultValues }: TransportStepProps): R
 interface CookingStepProps {
   onNext: (data: CookingStepSchema) => void;
   onBack: () => void;
-  defaultValues: Partial<CookingStepSchema>;
+ defaultValues: {
+    cooking?: CookingStepSchema["cooking"] | undefined;
+  };
 }
 
 function CookingStep({ onNext, onBack, defaultValues }: CookingStepProps): React.JSX.Element {
@@ -587,7 +597,9 @@ function CookingStep({ onNext, onBack, defaultValues }: CookingStepProps): React
 interface DietStepProps {
   onNext: (data: DietStepSchema) => void;
   onBack: () => void;
-  defaultValues: Partial<DietStepSchema>;
+ defaultValues: {
+    diet?: DietStepSchema["diet"] | undefined;
+  };
 }
 
 function DietStep({ onNext, onBack, defaultValues }: DietStepProps): React.JSX.Element {

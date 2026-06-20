@@ -91,13 +91,26 @@ function MapDisplay({ origin, destination, apiKey }: MapDisplayProps): React.JSX
         },
       });
 
-      try {
-        const result = await directionsService.route({
-          origin,
-          destination,
-          travelMode: google.maps.TravelMode.DRIVING,
-          region: "IN",
-        });
+     try {
+        const result = await new Promise<google.maps.DirectionsResult>(
+          (resolve, reject) => {
+            directionsService.route(
+              {
+                origin,
+                destination,
+                travelMode: google.maps.TravelMode.DRIVING,
+                region: "IN",
+              },
+              (response, status) => {
+                if (status === google.maps.DirectionsStatus.OK && response) {
+                  resolve(response);
+                } else {
+                  reject(new Error(`Directions request failed: ${status}`));
+                }
+              }
+            );
+          }
+        );
         directionsRenderer.setDirections(result);
         setMapLoaded(true);
       } catch {
@@ -275,15 +288,28 @@ export default function RouteComparison(): React.JSX.Element {
           libraries: ["places"],
         });
 
-        const google = await loader.load();
+      const google = await loader.load();
         const service = new google.maps.DistanceMatrixService();
 
-        const matrixResult = await service.getDistanceMatrix({
-          origins: [data.origin],
-          destinations: [data.destination],
-          travelMode: google.maps.TravelMode.DRIVING,
-          region: "IN",
-        });
+        const matrixResult = await new Promise<google.maps.DistanceMatrixResponse>(
+          (resolve, reject) => {
+            service.getDistanceMatrix(
+              {
+                origins: [data.origin],
+                destinations: [data.destination],
+                travelMode: google.maps.TravelMode.DRIVING,
+                region: "IN",
+              },
+              (response, status) => {
+                if (status === google.maps.DistanceMatrixStatus.OK && response) {
+                  resolve(response);
+                } else {
+                  reject(new Error(`Distance matrix request failed: ${status}`));
+                }
+              }
+            );
+          }
+        );
 
         const element = matrixResult.rows[0]?.elements[0];
         if (!element || element.status !== "OK") {

@@ -95,7 +95,7 @@ interface ReminderFormData extends EcoReminderSchema {}
 interface CreateReminderStatus {
   type: "success" | "error";
   message: string;
-  calendarLink?: string;
+  calendarLink?: string | undefined;
 }
 
 export default function EcoCalendarReminders(): React.JSX.Element {
